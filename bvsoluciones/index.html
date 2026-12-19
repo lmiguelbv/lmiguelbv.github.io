@@ -66,6 +66,13 @@
             scroll-behavior: smooth;
             background-color: var(--bg);
             color: var(--ink);
+            scrollbar-color: var(--border-strong) var(--bg);
+            scrollbar-width: thin;
+        }
+
+        section[id],
+        article[id] {
+            scroll-margin-top: 20px;
         }
 
         body {
@@ -263,8 +270,8 @@
             background-color: transparent;
             color: var(--ink);
             border-color: var(--border-strong);
-            min-height: 42px;
-            padding: 9px 16px;
+            min-height: 44px;
+            padding: 10px 18px;
             font-size: 0.875rem;
             font-weight: 600;
             white-space: nowrap;
@@ -404,34 +411,36 @@
 
         .index-row {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             gap: 16px;
-            padding-block: 11px;
+            min-height: 44px;
+            padding-block: 10px;
             border-bottom: 1px solid var(--border);
             text-decoration: none;
             color: var(--ink);
-            transition: opacity 0.15s ease;
         }
 
         .index-row:first-of-type {
-            padding-top: 2px;
+            padding-top: 4px;
         }
 
         .index-row:last-of-type {
             border-bottom: none;
-            padding-bottom: 14px;
+            padding-bottom: 12px;
         }
 
-        .index-row:hover .index-name {
+        .index-row:hover .index-name,
+        .index-row:focus-visible .index-name {
             color: var(--accent);
+            transform: translateX(3px);
         }
 
         .index-name {
             font-size: 0.9rem;
             font-weight: 500;
             line-height: 1.35;
-            transition: color 0.15s ease;
+            transition: color 0.18s ease, transform 0.2s var(--ease-out-expo);
         }
 
         .index-price {
@@ -457,15 +466,15 @@
 
         /* Services Ledger Section */
         .services-section {
-            padding-block: 40px 44px;
+            padding-block: 44px 32px;
             border-top: 1px solid var(--border);
         }
 
         .section-head {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 24px;
+            gap: 6px;
+            margin-bottom: 18px;
         }
 
         @media (min-width: 768px) {
@@ -474,7 +483,7 @@
                 align-items: flex-end;
                 justify-content: space-between;
                 gap: 28px;
-                margin-bottom: 28px;
+                margin-bottom: 20px;
             }
         }
 
@@ -515,9 +524,7 @@
                 gap: 32px;
                 align-items: center;
                 padding-block: 24px;
-                padding-inline: 12px;
-                margin-inline: -12px;
-                border-radius: var(--radius);
+                padding-inline: 16px;
             }
 
             .service-row:hover {
@@ -547,6 +554,7 @@
             line-height: 1.28;
             letter-spacing: -0.012em;
             color: var(--ink);
+            text-wrap: balance;
         }
 
         .service-body p {
@@ -871,9 +879,10 @@
         footer a {
             color: var(--band-dark-ink);
             text-decoration: none;
-            min-height: 40px;
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
+            text-underline-offset: 4px;
         }
 
         footer a:hover {
@@ -920,7 +929,9 @@
             .btn-service .arrow,
             .text-link::after,
             .service-row,
-            .index-row {
+            .index-name,
+            .catalog-item a,
+            .catalog-name {
                 transition: none;
             }
         }
@@ -933,7 +944,7 @@
         <div class="wrap">
             <nav class="nav-bar" aria-label="Navegación principal">
                 <a href="/bvsoluciones/" class="brand" aria-label="BV Soluciones">
-                    <img src="favicon-bv.png" alt="BV Soluciones" class="brand-logo" width="30" height="38">
+                    <img src="favicon-bv.png" alt="BV Soluciones" class="brand-logo" width="30" height="38" decoding="async">
                 </a>
                 <div class="nav-links">
                     <a href="#servicios" class="text-link nav-hide-mobile">Servicios</a>
@@ -952,7 +963,7 @@
                 <div class="hero-grid">
                     <div>
                         <div class="hero-lockup enter">
-                            <img src="logo-bv.jpg" alt="BV Soluciones" class="hero-logo" width="118" height="148">
+                            <img src="logo-bv.jpg" alt="BV Soluciones" class="hero-logo" width="118" height="148" fetchpriority="high" decoding="async">
                             <h1>Soporte Técnico, Redes Wi-Fi y Automatización Digital (Bogotá y Remoto)</h1>
                         </div>
                         <p class="hero-lead enter enter-d1">
