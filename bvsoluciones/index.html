@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="page-type" content="service">
     <meta name="site-kind" content="other">
-    <meta name="theme-color" content="#dedad3">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("color-scheme");
+                if (saved === "light" || saved === "dark") {
+                    document.querySelector('meta[name="color-scheme"]').content = saved;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="theme-color" content="#dedad3" id="theme-color-meta">
     <title>BV Soluciones — Soporte Técnico, Redes Wi-Fi y Automatización Digital (Bogotá y Remoto)</title>
     <meta name="description" content="Soporte técnico de PC, respaldo en la nube, configuración de redes Wi-Fi, cámaras Wi-Fi/IP y automatización de WhatsApp Business en Bogotá y remoto. Diagnóstico sin costo.">
     <meta name="robots" content="index, follow">
@@ -35,27 +46,109 @@
 
     <style>
         :root {
-            --bg: #dedad3;
-            --surface: #d3cec6;
-            --surface-hover: #d7d2ca;
-            --ink: #0a0a0a;
-            --ink-muted: #433f3a;
-            --ink-subtle: #57524b;
-            --border: #bcb6ac;
-            --border-strong: #9e978c;
-            --accent: #1b5665;
-            --accent-hover: #14424e;
-            --wa: #125d43;
-            --wa-hover: #0d4733;
-            --band-dark: #0e1112;
+            color-scheme: light dark;
+            --bg-light: #dedad3;
+            --bg-dark: #111415;
+            --surface-light: #d3cec6;
+            --surface-dark: #181d1f;
+            --surface-hover-light: #d7d2ca;
+            --surface-hover-dark: #1e2427;
+            --ink-light: #0a0a0a;
+            --ink-dark: #f2efe9;
+            --ink-muted-light: #433f3a;
+            --ink-muted-dark: #c5bfb5;
+            --ink-subtle-light: #57524b;
+            --ink-subtle-dark: #a8a298;
+            --border-light: #bcb6ac;
+            --border-dark: #2a3033;
+            --border-strong-light: #9e978c;
+            --border-strong-dark: #3e474b;
+            --accent-light: #1b5665;
+            --accent-dark: #63b3c4;
+            --accent-hover-light: #14424e;
+            --accent-hover-dark: #7ec7d6;
+            --wa-light: #125d43;
+            --wa-dark: #1a7a58;
+            --wa-hover-light: #0d4733;
+            --wa-hover-dark: #1f8e67;
+            --band-dark-light: #0e1112;
+            --band-dark-dark: #0a0c0d;
+            --band-dark-border-light: #2a3033;
+            --band-dark-border-dark: #22272a;
+            --selection-ink-light: #f3f0ea;
+            --selection-ink-dark: #0b1416;
+
+            --bg: var(--bg-light);
+            --surface: var(--surface-light);
+            --surface-hover: var(--surface-hover-light);
+            --ink: var(--ink-light);
+            --ink-muted: var(--ink-muted-light);
+            --ink-subtle: var(--ink-subtle-light);
+            --border: var(--border-light);
+            --border-strong: var(--border-strong-light);
+            --accent: var(--accent-light);
+            --accent-hover: var(--accent-hover-light);
+            --wa: var(--wa-light);
+            --wa-hover: var(--wa-hover-light);
+            --band-dark: var(--band-dark-light);
             --band-dark-ink: #f3f0ea;
             --band-dark-muted: #c2bdb3;
-            --band-dark-border: #2a3033;
+            --band-dark-border: var(--band-dark-border-light);
+            --selection-ink: var(--selection-ink-light);
+
             --font-display: "Red Hat Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --font-body: "Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --radius: 4px;
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
             --max-w: 1120px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: var(--bg-dark);
+                --surface: var(--surface-dark);
+                --surface-hover: var(--surface-hover-dark);
+                --ink: var(--ink-dark);
+                --ink-muted: var(--ink-muted-dark);
+                --ink-subtle: var(--ink-subtle-dark);
+                --border: var(--border-dark);
+                --border-strong: var(--border-strong-dark);
+                --accent: var(--accent-dark);
+                --accent-hover: var(--accent-hover-dark);
+                --wa: var(--wa-dark);
+                --wa-hover: var(--wa-hover-dark);
+                --band-dark: var(--band-dark-dark);
+                --band-dark-border: var(--band-dark-border-dark);
+                --selection-ink: var(--selection-ink-dark);
+            }
+        }
+
+        @supports (color: light-dark(white, black)) {
+            :root {
+                --bg: light-dark(var(--bg-light), var(--bg-dark));
+                --surface: light-dark(var(--surface-light), var(--surface-dark));
+                --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+                --ink: light-dark(var(--ink-light), var(--ink-dark));
+                --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+                --ink-subtle: light-dark(var(--ink-subtle-light), var(--ink-subtle-dark));
+                --border: light-dark(var(--border-light), var(--border-dark));
+                --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+                --accent: light-dark(var(--accent-light), var(--accent-dark));
+                --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+                --wa: light-dark(var(--wa-light), var(--wa-dark));
+                --wa-hover: light-dark(var(--wa-hover-light), var(--wa-hover-dark));
+                --band-dark: light-dark(var(--band-dark-light), var(--band-dark-dark));
+                --band-dark-border: light-dark(var(--band-dark-border-light), var(--band-dark-border-dark));
+                --selection-ink: light-dark(var(--selection-ink-light), var(--selection-ink-dark));
+            }
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+            color-scheme: dark;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) {
+            color-scheme: light;
         }
 
         *, *::before, *::after {
@@ -89,7 +182,7 @@
 
         ::selection {
             background-color: var(--accent);
-            color: #f3f0ea;
+            color: var(--selection-ink);
         }
 
         /* Skip link */
@@ -99,7 +192,7 @@
             left: 16px;
             z-index: 100;
             background-color: var(--ink);
-            color: var(--band-dark-ink);
+            color: var(--bg);
             padding: 12px 18px;
             border-radius: var(--radius);
             font-weight: 500;
@@ -200,7 +293,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 16px;
         }
 
         .nav-links a {
@@ -211,6 +304,78 @@
 
         .nav-links a:hover {
             color: var(--ink);
+        }
+
+        /* Theme toggle */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-strong);
+            background-color: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--surface);
+            border-color: var(--ink-muted);
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .theme-toggle .toggle-to-light {
+            display: none;
+        }
+
+        .theme-toggle .toggle-to-dark {
+            display: inline-flex;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .toggle-to-light {
+                display: inline-flex;
+            }
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .toggle-to-dark {
+                display: none;
+            }
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .toggle-to-light {
+            display: inline-flex;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .toggle-to-dark {
+            display: none;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .toggle-to-light {
+            display: none;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .toggle-to-dark {
+            display: inline-flex;
         }
 
         .nav-hide-mobile {
@@ -279,7 +444,7 @@
 
         .btn-service:hover {
             background-color: var(--ink);
-            color: var(--band-dark-ink);
+            color: var(--bg);
             border-color: var(--ink);
         }
 
@@ -931,7 +1096,8 @@
             .service-row,
             .index-name,
             .catalog-item a,
-            .catalog-name {
+            .catalog-name,
+            .theme-toggle {
                 transition: none;
             }
         }
@@ -951,6 +1117,21 @@
                     <a href="#otros-servicios" class="text-link nav-hide-mobile">Otros servicios</a>
                     <a href="#proceso" class="text-link nav-hide-mobile">Cómo funciona</a>
                     <a href="/" class="text-link">Portafolio principal</a>
+                    <button type="button" class="theme-toggle" id="theme-toggle">
+                        <span class="toggle-to-dark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <span class="sr-only">Cambiar a tema oscuro</span>
+                        </span>
+                        <span class="toggle-to-light">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                            </svg>
+                            <span class="sr-only">Cambiar a tema claro</span>
+                        </span>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -1221,5 +1402,71 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var metaScheme = document.querySelector('meta[name="color-scheme"]');
+            var metaThemeColor = document.getElementById("theme-color-meta");
+            var toggle = document.getElementById("theme-toggle");
+            var mql = window.matchMedia("(prefers-color-scheme: dark)");
+
+            function getSystemScheme() {
+                return mql.matches ? "dark" : "light";
+            }
+
+            function getStoredScheme() {
+                try {
+                    var value = localStorage.getItem("color-scheme");
+                    return value === "light" || value === "dark" ? value : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function applyScheme(stored) {
+                metaScheme.content = stored || "light dark";
+                var active = stored || getSystemScheme();
+                if (metaThemeColor) {
+                    metaThemeColor.content = active === "dark" ? "#111415" : "#dedad3";
+                }
+            }
+
+            function setStoredScheme(value) {
+                try {
+                    if (value) {
+                        localStorage.setItem("color-scheme", value);
+                    } else {
+                        localStorage.removeItem("color-scheme");
+                    }
+                } catch (e) {}
+            }
+
+            if (toggle) {
+                toggle.addEventListener("click", function () {
+                    var current = getStoredScheme() || getSystemScheme();
+                    var target = current === "dark" ? "light" : "dark";
+                    var nextStored = target === getSystemScheme() ? null : target;
+                    setStoredScheme(nextStored);
+                    applyScheme(nextStored);
+                });
+            }
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "color-scheme") {
+                    applyScheme(event.newValue === "light" || event.newValue === "dark" ? event.newValue : null);
+                }
+            });
+
+            if (typeof mql.addEventListener === "function") {
+                mql.addEventListener("change", function () {
+                    if (!getStoredScheme()) {
+                        applyScheme(null);
+                    }
+                });
+            }
+
+            applyScheme(getStoredScheme());
+        })();
+    </script>
 </body>
 </html>
